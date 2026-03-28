@@ -1,0 +1,18 @@
+[project]
+name = "aggregator-producer"
+version = "0.1.0"
+description = "AlphaStream Native Kafka Producer: Core Aggregation Logic → kline_1m topic"
+requires-python = ">=3.11"
+dependencies = [
+    "aiokafka>=0.13.0",
+    "pydantic-settings>=2.0",
+    "protobuf>=5.0",
+    "common-models",
+]
+
+[tool.uv.sources]
+common-models = { path = "../../libs/common_models", editable = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

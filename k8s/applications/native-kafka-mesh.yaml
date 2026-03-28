@@ -1,0 +1,208 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ingestion-producer
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ingestion-producer
+  template:
+    metadata:
+      labels:
+        app: ingestion-producer
+    spec:
+      containers:
+      - name: app
+        image: alphastream-ingestion-producer:latest
+        imagePullPolicy: Never
+        envFrom:
+        - configMapRef:
+            name: alphastream-config
+        - secretRef:
+            name: alphastream-secrets
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aggregator-producer
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: aggregator-producer
+  template:
+    metadata:
+      labels:
+        app: aggregator-producer
+    spec:
+      containers:
+      - name: app
+        image: alphastream-aggregator-producer:latest
+        imagePullPolicy: Never
+        envFrom:
+        - configMapRef:
+            name: alphastream-config
+        - secretRef:
+            name: alphastream-secrets
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: analyzer-producer
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: analyzer-producer
+  template:
+    metadata:
+      labels:
+        app: analyzer-producer
+    spec:
+      containers:
+      - name: app
+        image: alphastream-analyzer-producer:latest
+        imagePullPolicy: Never
+        envFrom:
+        - configMapRef:
+            name: alphastream-config
+        - secretRef:
+            name: alphastream-secrets
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway-producer
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gateway-producer
+  template:
+    metadata:
+      labels:
+        app: gateway-producer
+    spec:
+      containers:
+      - name: app
+        image: alphastream-gateway-producer:latest
+        imagePullPolicy: Never
+        envFrom:
+        - configMapRef:
+            name: alphastream-config
+        - secretRef:
+            name: alphastream-secrets
+
+# ================= CONSUMERS =================
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ingestion-consumer
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ingestion-consumer
+  template:
+    metadata:
+      labels:
+        app: ingestion-consumer
+    spec:
+      containers:
+      - name: app
+        image: alphastream-ingestion-consumer:latest
+        imagePullPolicy: Never
+        envFrom:
+        - configMapRef:
+            name: alphastream-config
+        - secretRef:
+            name: alphastream-secrets
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aggregator-consumer
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: aggregator-consumer
+  template:
+    metadata:
+      labels:
+        app: aggregator-consumer
+    spec:
+      containers:
+      - name: app
+        image: alphastream-aggregator-consumer:latest
+        imagePullPolicy: Never
+        envFrom:
+        - configMapRef:
+            name: alphastream-config
+        - secretRef:
+            name: alphastream-secrets
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: analyzer-consumer
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: analyzer-consumer
+  template:
+    metadata:
+      labels:
+        app: analyzer-consumer
+    spec:
+      containers:
+      - name: app
+        image: alphastream-analyzer-consumer:latest
+        imagePullPolicy: Never
+        envFrom:
+        - configMapRef:
+            name: alphastream-config
+        - secretRef:
+            name: alphastream-secrets
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway-consumer
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gateway-consumer
+  template:
+    metadata:
+      labels:
+        app: gateway-consumer
+    spec:
+      containers:
+      - name: app
+        image: alphastream-gateway-consumer:latest
+        imagePullPolicy: Never
+        envFrom:
+        - configMapRef:
+            name: alphastream-config
+        - secretRef:
+            name: alphastream-secrets
+        ports:
+        - containerPort: 8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api-gateway
+spec:
+  type: LoadBalancer
+  ports:
+  - port: 80
+    targetPort: 8000
+  selector:
+    app: gateway-consumer

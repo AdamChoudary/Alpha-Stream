@@ -1,0 +1,20 @@
+[project]
+name = "gateway-consumer"
+version = "0.1.0"
+description = "AlphaStream Native Kafka Consumer: trade_signals topic → WebSocket Frontend Broadcast"
+requires-python = ">=3.11"
+dependencies = [
+    "aiokafka>=0.13.0",
+    "fastapi>=0.100.0",
+    "uvicorn[standard]>=0.20.0",
+    "pydantic-settings>=2.0",
+    "protobuf>=5.0",
+    "common-models",
+]
+
+[tool.uv.sources]
+common-models = { path = "../../libs/common_models", editable = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

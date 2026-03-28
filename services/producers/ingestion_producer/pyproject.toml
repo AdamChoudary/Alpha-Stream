@@ -1,0 +1,19 @@
+[project]
+name = "ingestion-producer"
+version = "0.1.0"
+description = "AlphaStream Native Kafka Producer: Binance Websocket → raw_ticks topic"
+requires-python = ">=3.11"
+dependencies = [
+    "aiokafka>=0.13.0",
+    "websockets>=16.0",
+    "pydantic-settings>=2.0",
+    "protobuf>=5.0",
+    "common-models",
+]
+
+[tool.uv.sources]
+common-models = { path = "../../libs/common_models", editable = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

@@ -1,0 +1,26 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: alphastream-config
+data:
+  # Base Routing
+  KAFKA_BROKER: "kafka.default.svc.cluster.local:9092"
+  
+  # External Connections
+  BINANCE_WS_URL: "wss://stream.binance.com:9443/ws/btcusdt@trade"
+
+  # MongoDB
+  MONGO_URI: "mongodb://mongo.default.svc.cluster.local:27017"
+  MONGO_DB_NAME: "alphastream"
+
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: alphastream-secrets
+type: Opaque
+stringData:
+  # The raw string will automatically be base64-encoded by K8s upon apply.
+  # DO NOT COMMIT REAL KEYS TO GIT INTERNATIONALLY
+  OPENAI_API_KEY: "sk-production-override-me"

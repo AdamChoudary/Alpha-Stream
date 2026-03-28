@@ -1,0 +1,13 @@
+[project]
+name = "alphastream"
+version = "0.1.0"
+description = "Distributed ICT Trade Signal Engine"
+requires-python = ">=3.11"
+
+[workspace]
+members = ["services/producers/*", "services/consumers/*", "libs/*"]
+
+[tool.uv.workspace]
+members = [
+    "services/producers/aggregator_producer",
+]

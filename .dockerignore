@@ -1,0 +1,23 @@
+# Exclude local venvs from being copied into the K8s Docker image
+.venv
+.env
+__pycache__
+*.pyc
+
+# Exclude Git history (bloats the image context drastically)
+.git
+.gitignore
+
+# Exclude IDEconfigs
+.vscode
+.idea
+
+# Exclude tests/dev tools from production build
+tests/
+.pytest_cache
+
+# Exclude local infrastructure files
+k8s/
+docker-compose.yml
+deploy.sh
+dapr/
