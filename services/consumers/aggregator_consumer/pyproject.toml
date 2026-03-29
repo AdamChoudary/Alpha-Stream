@@ -11,7 +11,7 @@ dependencies = [
 ]
 
 [tool.uv.sources]
-common-models = { path = "../../libs/common_models", editable = true }
+common-models = { path = "../../../libs/common_models", editable = true }
 
 [build-system]
 requires = ["hatchling"]

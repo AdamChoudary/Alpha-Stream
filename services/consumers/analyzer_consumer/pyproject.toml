@@ -8,10 +8,13 @@ dependencies = [
     "pydantic-settings>=2.0",
     "protobuf>=5.0",
     "common-models",
+    "numpy>=2.4.3",
+    "pandas>=3.0.1",
+    "pytest>=9.0.2",
 ]
 
 [tool.uv.sources]
-common-models = { path = "../../libs/common_models", editable = true }
+common-models = { path = "../../../libs/common_models", editable = true }
 
 [build-system]
 requires = ["hatchling"]
